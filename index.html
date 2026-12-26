@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FraudGuard — Financial Fraud Detection & Investigation Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       1. AUTHENTICATION VIEWS (Sign In / Sign Up / Reset Password)
+       ========================================================= -->
+  <section id="auth-wrapper" class="auth-wrapper">
+    <div class="auth-glow auth-glow-tl"></div>
+    <div class="auth-glow auth-glow-br"></div>
+
+    <!-- Top Brand & Theme Bar -->
+    <header class="auth-topbar">
+      <div class="brand-logo">
+        <div class="logo-shield">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <span class="brand-text">Fraud<span class="brand-accent">Guard</span></span>
+      </div>
+
+      <button type="button" class="btn btn-secondary btn-sm" id="auth-theme-toggle" title="Toggle Dark/Light Mode">
+        <span id="auth-theme-label">☀️ Light Mode</span>
+      </button>
+    </header>
+
+    <!-- Main Auth Container -->
+    <main class="auth-center">
+
+      <!-- VIEW A: SIGN IN -->
+      <div id="auth-login-card" class="auth-card">
+        <div class="auth-card-header">
+          <h1>Welcome back</h1>
+          <p>Enter your credentials to access the FraudGuard console</p>
+        </div>
+
+        <form id="login-form" class="auth-form" novalidate>
+          <div class="form-group">
+            <label for="login-email">Work Email</label>
+            <input type="email" id="login-email" class="form-input" value="nour.hassan@fraudguard.io" placeholder="analyst@company.com" required />
+            <span class="error-text" id="login-email-error"></span>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="login-password">Password</label>
+              <button type="button" class="link-btn" data-auth-switch="forgot">Forgot password?</button>
+            </div>
+            <div class="password-field">
+              <input type="password" id="login-password" class="form-input" value="••••••••••••" placeholder="Enter your password" required />
+              <button type="button" class="toggle-pass-btn" data-target="login-password" aria-label="Show password">👁️</button>
+            </div>
+            <span class="error-text" id="login-password-error"></span>
+          </div>
+
+          <div class="form-row-between">
+            <label class="checkbox-label">
+              <input type="checkbox" id="remember-me" checked />
+              <span>Keep me signed in for 12 hours</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+        </form>
+
+        <div class="auth-footer">
+          <span>Don't have an account?</span>
+          <button type="button" class="link-btn accent-link" data-auth-switch="signup">Sign up</button>
+        </div>
+      </div>
+
+      <!-- VIEW B: CREATE ACCOUNT (SIGN UP) -->
+      <div id="auth-signup-card" class="auth-card hidden">
+        <div class="auth-card-header">
+          <h1>Create your account</h1>
+          <p>Set up your analyst profile to monitor financial transactions</p>
+        </div>
+
+        <form id="signup-form" class="auth-form" novalidate>
+          <div class="form-group">
+            <label for="signup-name">Full Name</label>
+            <input type="text" id="signup-name" class="form-input" placeholder="e.g. Nour Hassan" required />
+            <span class="error-text" id="signup-name-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-email">Work Email</label>
+            <input type="email" id="signup-email" class="form-input" placeholder="name@institution.com" required />
+            <span class="error-text" id="signup-email-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-role">Security Role</label>
+            <select id="signup-role" class="form-input">
+              <option value="Fraud Analyst">Fraud Analyst</option>
+              <option value="Senior Investigator">Senior Investigator</option>
+              <option value="Risk Operations Manager">Risk Operations Manager</option>
+              <option value="Compliance Officer">Compliance Officer</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <div class="password-field">
+              <input type="password" id="signup-password" class="form-input" placeholder="Create a strong password" required />
+              <button type="button" class="toggle-pass-btn" data-target="signup-password" aria-label="Show password">👁️</button>
+            </div>
+            <div class="strength-meter">
+              <div class="strength-bars">
+                <span class="s-bar" id="s-bar-1"></span>
+                <span class="s-bar" id="s-bar-2"></span>
+                <span class="s-bar" id="s-bar-3"></span>
+                <span class="s-bar" id="s-bar-4"></span>
+              </div>
+              <span class="strength-label" id="strength-text">Enter password</span>
+            </div>
+            <span class="error-text" id="signup-password-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-confirm">Confirm Password</label>
+            <input type="password" id="signup-confirm" class="form-input" placeholder="Repeat your password" required />
+            <span class="error-text" id="signup-confirm-error"></span>
+          </div>
+
+          <label class="checkbox-label">
+            <input type="checkbox" id="signup-terms" checked />
+            <span>I agree to the Security Compliance & Data Privacy Policy</span>
+          </label>
+          <span class="error-text" id="signup-terms-error"></span>
+
+          <button type="submit" class="btn btn-primary btn-block">Create account</button>
+        </form>
+
+        <div class="auth-footer">
+          <span>Already have an account?</span>
+          <button type="button" class="link-btn accent-link" data-auth-switch="login">Sign in</button>
+        </div>
+      </div>
+
+      <!-- VIEW C: RESET PASSWORD -->
+      <div id="auth-forgot-card" class="auth-card hidden">
+        <div class="auth-card-header">
+          <h1>Reset your password</h1>
+          <p>Enter your registered work email and we will send recovery instructions</p>
+        </div>
+
+        <form id="forgot-form" class="auth-form" novalidate>
+          <div class="form-group">
+            <label for="forgot-email">Work Email</label>
+            <input type="email" id="forgot-email" class="form-input" placeholder="nour.hassan@fraudguard.io" required />
+            <span class="error-text" id="forgot-email-error"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Send reset link</button>
+        </form>
+
+        <div class="auth-footer">
+          <button type="button" class="link-btn" data-auth-switch="login">← Back to Sign in</button>
+        </div>
+      </div>
+
+      <!-- VIEW D: CHECK YOUR EMAIL -->
+      <div id="auth-check-email-card" class="auth-card text-center hidden">
+        <div class="mail-icon-badge">✉️</div>
+        <div class="auth-card-header">
+          <h1>Check your email</h1>
+          <p>We sent a password reset link to <strong id="reset-sent-email">nour.hassan@fraudguard.io</strong></p>
+        </div>
+
+        <div class="auth-form">
+          <button type="button" class="btn btn-primary btn-block" data-auth-switch="login">Back to Sign in</button>
+          <button type="button" class="btn btn-secondary btn-block" id="resend-email-btn">Resend email</button>
+        </div>
+      </div>
+
+    </main>
+  </section>
+
+
+  <!-- =========================================================
+       2. MAIN DASHBOARD APPLICATION SHELL
+       ========================================================= -->
+  <div id="app-shell" class="app-shell hidden">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-logo">
+          <div class="logo-shield">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <span class="brand-text">Fraud<span class="brand-accent">Guard</span></span>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main Navigation">
+          <button class="nav-item active" data-route="overview">
+            <span class="nav-icon">📊</span>
+            <span class="nav-label">Overview</span>
+          </button>
+          <button class="nav-item" data-route="transactions">
+            <span class="nav-icon">💳</span>
+            <span class="nav-label">Transactions</span>
+          </button>
+          <button class="nav-item" data-route="cases">
+            <span class="nav-icon">🛡️</span>
+            <span class="nav-label">Fraud Cases</span>
+            <span class="nav-badge" id="sidebar-cases-count">24</span>
+          </button>
+          <button class="nav-item" data-route="users">
+            <span class="nav-icon">👥</span>
+            <span class="nav-label">Users</span>
+          </button>
+          <button class="nav-item" data-route="reports">
+            <span class="nav-icon">📈</span>
+            <span class="nav-label">Reports</span>
+          </button>
+          <button class="nav-item" data-route="settings">
+            <span class="nav-icon">⚙️</span>
+            <span class="nav-label">Settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Analyst Profile Card -->
+      <div class="sidebar-bottom">
+        <div class="analyst-card">
+          <div class="analyst-avatar" id="sidebar-avatar">NH</div>
+          <div class="analyst-info">
+            <div class="analyst-name" id="sidebar-user-name">Nour Hassan</div>
+            <div class="analyst-role" id="sidebar-user-role">Fraud Analyst</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm btn-block" id="open-logout-modal-btn">
+          Log out
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN AREA -->
+    <div class="main-area">
+
+      <!-- TOP HEADER -->
+      <header class="top-header">
+        <div class="header-left">
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+          <div class="global-search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="global-search-input" class="global-search-input" placeholder="Search TX, case, user..." autocomplete="off" />
+            <div id="global-search-dropdown" class="search-dropdown hidden"></div>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button type="button" class="btn btn-secondary btn-sm" id="theme-toggle-btn">
+            <span id="theme-toggle-text">☀️ Light</span>
+          </button>
+
+          <div class="notification-wrapper">
+            <button type="button" class="icon-btn" id="notif-bell-btn" aria-label="Notifications">
+              🔔
+              <span class="notif-dot" id="notif-dot"></span>
+            </button>
+
+            <!-- Notifications Popover -->
+            <div id="notif-popover" class="notif-popover hidden">
+              <div class="popover-header">
+                <strong>Urgent Security Alerts</strong>
+                <button type="button" class="link-btn" id="mark-all-read-btn">Mark read</button>
+              </div>
+              <div id="notif-list" class="notif-list"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- CONTENT VIEWPORT -->
+      <main class="content-viewport">
+
+        <!-- =====================================================
+             PAGE 1: OVERVIEW DASHBOARD
+             ===================================================== -->
+        <section id="view-overview" class="page-view">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">Overview</h2>
+              <p class="page-subtitle">Real-time fraud monitoring and transaction risk summary</p>
+            </div>
+            <div class="page-actions">
+              <div class="segmented-control" id="overview-range-group">
+                <button type="button" class="seg-btn active" data-range="7d">Last 7 days</button>
+                <button type="button" class="seg-btn" data-range="30d">30 days</button>
+                <button type="button" class="seg-btn" data-range="90d">90 days</button>
+              </div>
+              <button type="button" class="btn btn-primary" id="export-overview-btn">Export report</button>
+            </div>
+          </div>
+
+          <!-- 4 KPI Cards -->
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total transactions</span>
+                <span class="kpi-trend positive">+8.4%</span>
+              </div>
+              <div class="kpi-value" id="ov-total-tx">12,480</div>
+              <div class="kpi-sub">Across all Egyptian wallets</div>
+            </div>
+
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Suspicious transactions</span>
+                <span class="kpi-trend warning">+3.1%</span>
+              </div>
+              <div class="kpi-value" id="ov-suspicious-tx">248</div>
+              <div class="kpi-sub">Flagged by AI risk engine</div>
+            </div>
+
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Active fraud cases</span>
+                <span class="kpi-trend danger">6 Critical</span>
+              </div>
+              <div class="kpi-value" id="ov-active-cases">32</div>
+              <div class="kpi-sub">Assigned to investigators</div>
+            </div>
+
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Confirmed fraud</span>
+                <span class="kpi-trend positive">EGP 1.42M saved</span>
+              </div>
+              <div class="kpi-value" id="ov-confirmed-fraud">18</div>
+              <div class="kpi-sub">Blocked before settlement</div>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="overview-charts-grid">
+            <div class="card chart-card">
+              <div class="card-header-row">
+                <div>
+                  <h3 class="card-title">Transaction volume & risk trend</h3>
+                  <p class="card-sub">Daily monitored volume vs flagged anomalies</p>
+                </div>
+                <span class="badge badge-success">Live Engine • 99.98% Uptime</span>
+              </div>
+              <div class="svg-chart-container" id="overview-area-chart"></div>
+            </div>
+
+            <div class="card risk-dist-card">
+              <div class="card-header-row">
+                <div>
+                  <h3 class="card-title">Risk distribution</h3>
+                  <p class="card-sub">Score breakdown (0–100)</p>
+                </div>
+              </div>
+              <div class="risk-bars-list">
+                <div class="risk-bar-item">
+                  <div class="risk-bar-meta">
+                    <span>Low Risk (0–39)</span>
+                    <strong>78.4% (9,784)</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill bg-low" style="width: 78.4%"></div></div>
+                </div>
+                <div class="risk-bar-item">
+                  <div class="risk-bar-meta">
+                    <span>Medium Risk (40–69)</span>
+                    <strong>14.2% (1,772)</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill bg-medium" style="width: 14.2%"></div></div>
+                </div>
+                <div class="risk-bar-item">
+                  <div class="risk-bar-meta">
+                    <span>High Risk (70–89)</span>
+                    <strong>5.3% (662)</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill bg-high" style="width: 5.3%"></div></div>
+                </div>
+                <div class="risk-bar-item">
+                  <div class="risk-bar-meta">
+                    <span>Critical Risk (90–100)</span>
+                    <strong>2.1% (262)</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill bg-critical" style="width: 18%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Urgent Alerts Strip -->
+          <div class="card alerts-card">
+            <div class="card-header-row">
+              <h3 class="card-title">Urgent alerts</h3>
+              <button type="button" class="link-btn accent-link" data-route-jump="cases">View all cases →</button>
+            </div>
+            <div class="urgent-alerts-list" id="overview-urgent-alerts"></div>
+          </div>
+
+          <!-- Recent Transactions Table -->
+          <div class="card table-card">
+            <div class="card-header-row">
+              <h3 class="card-title">Recent transactions</h3>
+              <button type="button" class="link-btn accent-link" data-route-jump="transactions">View all transactions →</button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Transaction ID</th>
+                    <th>User</th>
+                    <th>Wallet Provider</th>
+                    <th>Amount</th>
+                    <th>Time</th>
+                    <th>Risk Score</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="overview-recent-tx-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- =====================================================
+             PAGE 2A: TRANSACTIONS LIST
+             ===================================================== -->
+        <section id="view-transactions" class="page-view hidden">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">Transactions</h2>
+              <p class="page-subtitle">Monitor, filter, and inspect real-time wallet transactions</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" class="btn btn-secondary" id="simulate-tx-loading-btn">Simulate Loading</button>
+              <button type="button" class="btn btn-primary" id="export-tx-btn">Export CSV</button>
+            </div>
+          </div>
+
+          <!-- Filter Toolbar -->
+          <div class="card filter-bar">
+            <input type="text" id="tx-search-input" class="form-input filter-search" placeholder="Search TX ID, user name, or phone..." />
+
+            <select id="tx-risk-filter" class="form-input filter-select">
+              <option value="all">All risk levels</option>
+              <option value="critical">Critical (90–100)</option>
+              <option value="high">High (70–89)</option>
+              <option value="medium">Medium (40–69)</option>
+              <option value="low">Low (0–39)</option>
+            </select>
+
+            <select id="tx-wallet-filter" class="form-input filter-select">
+              <option value="all">All wallets</option>
+              <option value="Vodafone Cash">Vodafone Cash</option>
+              <option value="InstaPay">InstaPay</option>
+              <option value="Etisalat Cash">Etisalat Cash</option>
+              <option value="WE Pay">WE Pay</option>
+            </select>
+
+            <select id="tx-status-filter" class="form-input filter-select">
+              <option value="all">All statuses</option>
+              <option value="Flagged">Flagged</option>
+              <option value="Blocked">Blocked</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Approved">Approved</option>
+            </select>
+
+            <button type="button" class="btn btn-secondary" id="tx-reset-filters-btn">Reset</button>
+          </div>
+
+          <!-- Skeleton Loading State -->
+          <div id="tx-skeleton-state" class="card table-card hidden">
+            <div class="skeleton-rows">
+              <div class="skeleton-line"></div>
+              <div class="skeleton-line"></div>
+              <div class="skeleton-line"></div>
+              <div class="skeleton-line"></div>
+              <div class="skeleton-line"></div>
+            </div>
+          </div>
+
+          <!-- Transactions Table -->
+          <div id="tx-table-wrapper" class="card table-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Transaction ID</th>
+                    <th>User</th>
+                    <th>Wallet Provider</th>
+                    <th>Amount</th>
+                    <th>Date & Time</th>
+                    <th>Risk Score</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="transactions-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div id="tx-empty-state" class="card empty-state hidden">
+            <div class="empty-icon">🔍</div>
+            <h3>No transactions found</h3>
+            <p>No transactions match your active search or filter criteria.</p>
+            <button type="button" class="btn btn-primary" id="tx-empty-reset-btn">Clear filters</button>
+          </div>
+        </section>
+
+
+        <!-- =====================================================
+             PAGE 2B: TRANSACTION DETAILS
+             ===================================================== -->
+        <section id="view-transaction-detail" class="page-view hidden">
+          <div class="detail-topbar">
+            <button type="button" class="link-btn accent-link" id="back-to-tx-btn">← Back to Transactions</button>
+          </div>
+
+          <div class="page-header">
+            <div class="detail-title-group">
+              <h2 class="page-title mono" id="txd-id">FG-TX-1042</h2>
+              <span class="badge" id="txd-status-badge">Flagged</span>
+            </div>
+          </div>
+
+          <div class="detail-two-col">
+            <!-- Left Column -->
+            <div class="detail-col-main">
+              <div class="card">
+                <span class="kpi-label">Transaction Amount</span>
+                <div class="tx-amount-hero" id="txd-amount">EGP 4,250.00</div>
+                <div class="meta-grid-4">
+                  <div>
+                    <span class="meta-label">Sender / User</span>
+                    <strong id="txd-user">Omar Khaled</strong>
+                  </div>
+                  <div>
+                    <span class="meta-label">Wallet Provider</span>
+                    <strong id="txd-wallet">Vodafone Cash</strong>
+                  </div>
+                  <div>
+                    <span class="meta-label">Timestamp</span>
+                    <strong id="txd-time">23 Nov 2026, 18:15</strong>
+                  </div>
+                  <div>
+                    <span class="meta-label">Device / IP</span>
+                    <strong id="txd-device">Android 14 • 197.54.22.11</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3 class="card-title">Risk Analysis</h3>
+                <div class="risk-score-hero">
+                  <span class="score-number" id="txd-score">94</span>
+                  <span class="score-max">/ 100</span>
+                  <span class="badge badge-critical" id="txd-risk-label">Critical Risk</span>
+                </div>
+                <div class="progress-track lg-track">
+                  <div class="progress-fill bg-critical" id="txd-score-bar" style="width: 94%"></div>
+                </div>
+                <ul class="signal-list" id="txd-signals"></ul>
+              </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="detail-col-side">
+              <div class="card">
+                <h3 class="card-title">Behavioral & Device Checks</h3>
+                <ul class="check-list">
+                  <li>⚠️ New unrecognized device fingerprint</li>
+                  <li>⚠️ Velocity spike: 4 transfers in 12 mins</li>
+                  <li>✅ SIM card swap check passed</li>
+                  <li>⚠️ Geo-location mismatch (Cairo → Alexandria)</li>
+                </ul>
+              </div>
+
+              <div class="card">
+                <h3 class="card-title">Analyst Decision</h3>
+                <p class="card-sub mb-12">Take immediate action on this transaction</p>
+                <div class="decision-btn-stack">
+                  <button type="button" class="btn btn-primary btn-block" id="txd-approve-btn">✓ Approve Transaction</button>
+                  <button type="button" class="btn btn-warning btn-block" id="txd-flag-case-btn">🚩 Flag & Open Fraud Case</button>
+                  <button type="button" class="btn btn-danger btn-block" id="txd-block-btn">⛔ Block Transaction</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- =====================================================
+             PAGE 3A: FRAUD CASES QUEUE
+             ===================================================== -->
+        <section id="view-cases" class="page-view hidden">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">Fraud Cases</h2>
+              <p class="page-subtitle">Investigate flagged incidents, document findings, and resolve cases</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" class="btn btn-primary" id="export-cases-btn">Export cases</button>
+            </div>
+          </div>
+
+          <!-- 5 Cases KPI Cards -->
+          <div class="kpi-grid-5">
+            <div class="card kpi-card">
+              <span class="kpi-label">Open Cases</span>
+              <div class="kpi-value" id="case-kpi-open">24</div>
+              <span class="kpi-sub">Active queue</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Critical Cases</span>
+              <div class="kpi-value text-danger" id="case-kpi-critical">6</div>
+              <span class="kpi-sub">Immediate SLA</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Awaiting Verification</span>
+              <div class="kpi-value text-warning" id="case-kpi-awaiting">9</div>
+              <span class="kpi-sub">Pending customer call</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Confirmed Fraud</span>
+              <div class="kpi-value" id="case-kpi-confirmed">18</div>
+              <span class="kpi-sub">This month</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">False Positives</span>
+              <div class="kpi-value text-success" id="case-kpi-fp">41</div>
+              <span class="kpi-sub">Cleared legitimate</span>
+            </div>
+          </div>
+
+          <!-- Cases Filter Bar -->
+          <div class="card filter-bar">
+            <input type="text" id="case-search-input" class="form-input filter-search" placeholder="Search Case ID, Transaction ID, or User..." />
+            <select id="case-status-filter" class="form-input filter-select">
+              <option value="all">All case statuses</option>
+              <option value="Under Investigation">Under Investigation</option>
+              <option value="Awaiting Verification">Awaiting Verification</option>
+              <option value="Escalated">Escalated</option>
+              <option value="Confirmed Fraud">Confirmed Fraud</option>
+              <option value="False Positive">False Positive</option>
+            </select>
+            <select id="case-risk-filter" class="form-input filter-select">
+              <option value="all">All risk levels</option>
+              <option value="critical">Critical</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+            </select>
+          </div>
+
+          <!-- Cases Table -->
+          <div class="card table-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Case ID</th>
+                    <th>Transaction</th>
+                    <th>User</th>
+                    <th>Risk</th>
+                    <th>Score</th>
+                    <th>Created</th>
+                    <th>Status</th>
+                    <th>Analyst</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="cases-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- =====================================================
+             PAGE 3B: FRAUD CASE INVESTIGATION DETAIL (FG-CASE-204)
+             ===================================================== -->
+        <section id="view-case-detail" class="page-view hidden">
+          <div class="detail-topbar">
+            <button type="button" class="link-btn accent-link" id="back-to-cases-btn">← Back to Fraud Cases</button>
+          </div>
+
+          <div class="page-header">
+            <div class="detail-title-group">
+              <h2 class="page-title mono" id="cd-id">FG-CASE-204</h2>
+              <span class="badge" id="cd-status-badge">Under Investigation</span>
+              <span class="page-subtitle" id="cd-assigned-label">Assigned to Nour Hassan</span>
+            </div>
+          </div>
+
+          <div class="detail-two-col">
+            <!-- Left Main Column -->
+            <div class="detail-col-main">
+              <!-- Case Summary -->
+              <div class="card">
+                <h3 class="card-title">Case Summary</h3>
+                <div class="meta-grid-4 mt-12">
+                  <div>
+                    <span class="meta-label">Transaction ID</span>
+                    <strong class="mono accent-text" id="cd-tx-id">FG-TX-1042</strong>
+                  </div>
+                  <div>
+                    <span class="meta-label">Customer</span>
+                    <strong id="cd-user">Omar Khaled</strong>
+                  </div>
+                  <div>
+                    <span class="meta-label">Amount</span>
+                    <strong id="cd-amount">EGP 4,250.00</strong>
+                  </div>
+                  <div>
+                    <span class="meta-label">Wallet Provider</span>
+                    <strong id="cd-wallet">Vodafone Cash</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Risk Analysis -->
+              <div class="card">
+                <h3 class="card-title">Risk Analysis</h3>
+                <div class="risk-score-hero">
+                  <span class="score-number text-danger" id="cd-score">94</span>
+                  <span class="score-max">/ 100</span>
+                  <span class="badge badge-critical" id="cd-risk-badge">Critical</span>
+                </div>
+                <div class="progress-track lg-track">
+                  <div class="progress-fill bg-critical" id="cd-score-bar" style="width: 94%"></div>
+                </div>
+                <ul class="signal-list" id="cd-signals"></ul>
+              </div>
+
+              <!-- Evidence & History -->
+              <div class="card">
+                <h3 class="card-title">Evidence & History</h3>
+                <ul class="check-list">
+                  <li>📱 Device ID <code>SM-A546E-9921</code> linked to 2 previously flagged accounts</li>
+                  <li>🌐 IP Address <code>197.54.22.11</code> flagged on high-risk proxy list</li>
+                  <li>⏱️ 3 failed OTP attempts prior to successful transfer</li>
+                </ul>
+              </div>
+
+              <!-- Investigation Notes -->
+              <div class="card">
+                <h3 class="card-title">Investigation Notes</h3>
+                <div class="notes-timeline" id="cd-notes-list"></div>
+
+                <div class="add-note-box">
+                  <textarea id="cd-new-note-input" class="form-input" rows="3" placeholder="Add investigation note, call outcome, or evidence reference..."></textarea>
+                  <button type="button" class="btn btn-secondary mt-8" id="cd-add-note-btn">Add note</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side Column -->
+            <div class="detail-col-side">
+              <div class="card">
+                <h3 class="card-title">Triggered Rules</h3>
+                <ul class="check-list">
+                  <li>• High-value rapid wallet transfer</li>
+                  <li>• Device anomaly score &gt; 85</li>
+                  <li>• New beneficiary account age &lt; 24h</li>
+                  <li>• Abnormal nocturnal activity window</li>
+                </ul>
+              </div>
+
+              <div class="card">
+                <h3 class="card-title">Case Resolution Actions</h3>
+                <p class="card-sub mb-12">Select a formal resolution for this case</p>
+                <div class="decision-btn-stack">
+                  <button type="button" class="btn btn-danger btn-block" id="open-confirm-fraud-modal">Confirm fraud</button>
+                  <button type="button" class="btn btn-primary btn-block" id="open-false-positive-modal">False positive</button>
+                  <button type="button" class="btn btn-secondary btn-block" id="open-escalate-modal">Escalate case</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- =====================================================
+             PAGE 4A: USERS DIRECTORY
+             ===================================================== -->
+        <section id="view-users" class="page-view hidden">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">Users</h2>
+              <p class="page-subtitle">Inspect wallet holders, risk history, and account restrictions</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" class="btn btn-primary" id="export-users-btn">Export CSV</button>
+            </div>
+          </div>
+
+          <!-- Users Filter Bar -->
+          <div class="card filter-bar">
+            <input type="text" id="user-search-input" class="form-input filter-search" placeholder="Search by name, User ID, or phone..." />
+            <select id="user-wallet-filter" class="form-input filter-select">
+              <option value="all">All wallets</option>
+              <option value="Vodafone Cash">Vodafone Cash</option>
+              <option value="InstaPay">InstaPay</option>
+              <option value="Etisalat Cash">Etisalat Cash</option>
+              <option value="WE Pay">WE Pay</option>
+            </select>
+            <select id="user-status-filter" class="form-input filter-select">
+              <option value="all">All statuses</option>
+              <option value="Active">Active</option>
+              <option value="Under Investigation">Under Investigation</option>
+              <option value="Restricted">Restricted</option>
+            </select>
+            <button type="button" class="btn btn-secondary" id="user-reset-btn">Clear</button>
+          </div>
+
+          <!-- Users Table -->
+          <div id="users-table-wrapper" class="card table-card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>User ID</th>
+                    <th>Name</th>
+                    <th>Wallet Providers</th>
+                    <th>Registered</th>
+                    <th>Transactions</th>
+                    <th>Suspicious</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="users-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Users Empty State -->
+          <div id="users-empty-state" class="card empty-state hidden">
+            <div class="empty-icon">👤</div>
+            <h3>No users found</h3>
+            <p>We couldn't find any user matching your search or filter criteria.</p>
+            <button type="button" class="btn btn-primary" id="user-empty-reset-btn">Clear search</button>
+          </div>
+        </section>
+
+
+        <!-- =====================================================
+             PAGE 4B: USER SECURITY PROFILE (Omar Khaled — U-101)
+             ===================================================== -->
+        <section id="view-user-detail" class="page-view hidden">
+          <div class="detail-topbar">
+            <button type="button" class="link-btn accent-link" id="back-to-users-btn">← Back to Users</button>
+          </div>
+
+          <div class="page-header">
+            <div class="user-profile-hero">
+              <div class="user-initials-circle" id="ud-initials">OK</div>
+              <div>
+                <div class="detail-title-group">
+                  <h2 class="page-title" id="ud-name">Omar Khaled</h2>
+                  <span class="badge" id="ud-status-badge">Active</span>
+                </div>
+                <p class="page-subtitle" id="ud-meta">User ID: U-101 • Registered 14 Jan 2025</p>
+              </div>
+            </div>
+
+            <div class="page-actions">
+              <button type="button" class="btn btn-secondary" id="ud-export-history-btn">Export history</button>
+              <button type="button" class="btn btn-danger" id="ud-toggle-restrict-btn">Restrict wallet access</button>
+            </div>
+          </div>
+
+          <!-- 4 User KPIs -->
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <span class="kpi-label">Total Transactions</span>
+              <div class="kpi-value" id="ud-total-tx">184</div>
+              <span class="kpi-sub">Lifetime count</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Total Volume</span>
+              <div class="kpi-value" id="ud-total-vol">EGP 412,850.00</div>
+              <span class="kpi-sub">Cumulative transfers</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Suspicious Transactions</span>
+              <div class="kpi-value text-warning" id="ud-suspicious">9</div>
+              <span class="kpi-sub">Flagged by rules</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Confirmed Fraud Cases</span>
+              <div class="kpi-value text-danger" id="ud-fraud-count">2</div>
+              <span class="kpi-sub">Verified incidents</span>
+            </div>
+          </div>
+
+          <div class="detail-two-col">
+            <!-- Left Column -->
+            <div class="detail-col-main">
+              <div class="card table-card">
+                <h3 class="card-title mb-12">Recent Transactions</h3>
+                <div class="table-responsive">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Transaction ID</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Risk</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ud-recent-tx-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3 class="card-title mb-12">Security Activity</h3>
+                <ul class="activity-timeline" id="ud-security-log"></ul>
+              </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="detail-col-side">
+              <div class="card">
+                <h3 class="card-title mb-12">User Information</h3>
+                <div class="info-kv-list">
+                  <div class="info-kv"><span>Full Name</span><strong id="ud-info-name">Omar Khaled</strong></div>
+                  <div class="info-kv"><span>User ID</span><strong class="mono" id="ud-info-id">U-101</strong></div>
+                  <div class="info-kv"><span>Phone Number</span><strong class="mono" id="ud-info-phone">+20 100 482 9104</strong></div>
+                  <div class="info-kv"><span>KYC Verification</span><strong class="text-success">Verified (National ID)</strong></div>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3 class="card-title mb-12">Wallet Information</h3>
+                <div class="wallet-cards-list" id="ud-wallets-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- =====================================================
+             PAGE 5: REPORTS & ANALYTICS
+             ===================================================== -->
+        <section id="view-reports" class="page-view hidden">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">Reports & Analytics</h2>
+              <p class="page-subtitle">Understand fraud trends across providers, timeframes, and outcomes</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" class="btn btn-primary" id="export-analytics-btn">Export report</button>
+            </div>
+          </div>
+
+          <!-- Dual Charts -->
+          <div class="reports-charts-grid">
+            <div class="card chart-card">
+              <div class="card-header-row">
+                <h3 class="card-title">Transaction volume (EGP)</h3>
+                <span class="kpi-trend positive">+12.6% YoY</span>
+              </div>
+              <div class="svg-chart-container" id="reports-volume-chart"></div>
+            </div>
+
+            <div class="card chart-card">
+              <div class="card-header-row">
+                <h3 class="card-title">Fraud detection trend</h3>
+                <span class="kpi-trend warning">96.4% Precision</span>
+              </div>
+              <div class="svg-chart-container" id="reports-fraud-chart"></div>
+            </div>
+          </div>
+
+          <!-- Bottom Breakdown Cards -->
+          <div class="reports-charts-grid mt-16">
+            <div class="card">
+              <h3 class="card-title mb-12">Wallet provider analysis (suspicious / total)</h3>
+              <div class="risk-bars-list">
+                <div class="risk-bar-item">
+                  <div class="risk-bar-meta"><span>Vodafone Cash</span><strong>118 / 5,420 (2.17%)</strong></div>
+                  <div class="progress-track"><div class="progress-fill bg-accent" style="width: 68%"></div></div>
+                </div>
+                <div class="risk-bar-item">
+                  <div class="risk-bar-meta"><span>InstaPay</span><strong>74 / 4,190 (1.76%)</strong></div>
+                  <div class="progress-track"><div class="progress-fill bg-accent" style="width: 52%"></div></div>
+                </div>
+                <div class="risk-bar-item">
+                  <div class="risk-bar-meta"><span>Etisalat Cash</span><strong>36 / 1,840 (1.95%)</strong></div>
+                  <div class="progress-track"><div class="progress-fill bg-accent" style="width: 34%"></div></div>
+                </div>
+                <div class="risk-bar-item">
+                  <div class="risk-bar-meta"><span>WE Pay</span><strong>20 / 1,030 (1.94%)</strong></div>
+                  <div class="progress-track"><div class="progress-fill bg-accent" style="width: 22%"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title mb-12">Fraud outcomes</h3>
+              <div class="risk-bars-list">
+                <div class="risk-bar-item">
+                  <div class="risk-bar-meta"><span>Confirmed Fraud</span><strong>18 cases</strong></div>
+                  <div class="progress-track"><div class="progress-fill bg-critical" style="width: 28%"></div></div>
+                </div>
+                <div class="risk-bar-item">
+                  <div class="risk-bar-meta"><span>False Positive</span><strong>41 cases</strong></div>
+                  <div class="progress-track"><div class="progress-fill bg-low" style="width: 62%"></div></div>
+                </div>
+                <div class="risk-bar-item">
+                  <div class="risk-bar-meta"><span>Under Investigation</span><strong>24 cases</strong></div>
+                  <div class="progress-track"><div class="progress-fill bg-medium" style="width: 38%"></div></div>
+                </div>
+                <div class="risk-bar-item">
+                  <div class="risk-bar-meta"><span>Escalated Transactions</span><strong>11 cases</strong></div>
+                  <div class="progress-track"><div class="progress-fill bg-high" style="width: 19%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- =====================================================
+             PAGE 6: SETTINGS
+             ===================================================== -->
+        <section id="view-settings" class="page-view hidden">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">Settings</h2>
+              <p class="page-subtitle">Manage your profile, notifications, and security preferences</p>
+            </div>
+          </div>
+
+          <!-- Settings Tabs -->
+          <div class="settings-tabs">
+            <button type="button" class="tab-btn active" data-settings-tab="profile">Profile</button>
+            <button type="button" class="tab-btn" data-settings-tab="notifications">Notifications</button>
+            <button type="button" class="tab-btn" data-settings-tab="security">Security</button>
+          </div>
+
+          <!-- TAB 1: PROFILE -->
+          <div id="settings-panel-profile" class="settings-grid">
+            <div class="card">
+              <h3 class="card-title mb-12">Profile Information</h3>
+              <form id="settings-profile-form" class="auth-form">
+                <div class="form-group">
+                  <label for="set-name">Full Name</label>
+                  <input type="text" id="set-name" class="form-input" value="Nour Hassan" />
+                </div>
+                <div class="form-group">
+                  <label for="set-email">Email Address</label>
+                  <input type="email" id="set-email" class="form-input" value="nour.hassan@fraudguard.io" />
+                </div>
+                <div class="form-group">
+                  <label for="set-role">Role</label>
+                  <input type="text" id="set-role" class="form-input" value="Fraud Analyst" readonly />
+                </div>
+                <button type="submit" class="btn btn-primary">Save changes</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title mb-12">Quick Notification Preferences</h3>
+              <div class="toggle-list">
+                <div class="toggle-row">
+                  <div>
+                    <strong>Critical risk alerts</strong>
+                    <p class="card-sub">Immediate alert when score &ge; 90</p>
+                  </div>
+                  <label class="switch"><input type="checkbox" checked /><span class="slider"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div>
+                    <strong>High risk alerts</strong>
+                    <p class="card-sub">Notify on score between 70 and 89</p>
+                  </div>
+                  <label class="switch"><input type="checkbox" checked /><span class="slider"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div>
+                    <strong>New fraud cases</strong>
+                    <p class="card-sub">When a case is assigned to you</p>
+                  </div>
+                  <label class="switch"><input type="checkbox" checked /><span class="slider"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div>
+                    <strong>Verification updates</strong>
+                    <p class="card-sub">Customer OTP & call center responses</p>
+                  </div>
+                  <label class="switch"><input type="checkbox" /><span class="slider"></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div>
+                    <strong>System notifications</strong>
+                    <p class="card-sub">AI model updates and daily digests</p>
+                  </div>
+                  <label class="switch"><input type="checkbox" /><span class="slider"></span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: NOTIFICATIONS -->
+          <div id="settings-panel-notifications" class="card hidden">
+            <h3 class="card-title mb-12">Alert Channels & Escalation Rules</h3>
+            <div class="toggle-list">
+              <div class="toggle-row">
+                <div>
+                  <strong>In-App Real-Time Sound Alerts</strong>
+                  <p class="card-sub">Play subtle chime for critical fraud triggers</p>
+                </div>
+                <label class="switch"><input type="checkbox" checked /><span class="slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <strong>Email Summary Reports</strong>
+                  <p class="card-sub">Receive daily PDF/CSV summary at 08:00 AM EET</p>
+                </div>
+                <label class="switch"><input type="checkbox" checked /><span class="slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <strong>SMS Emergency Escalation</strong>
+                  <p class="card-sub">Receive SMS when transactions exceed EGP 50,000</p>
+                </div>
+                <label class="switch"><input type="checkbox" /><span class="slider"></span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: SECURITY -->
+          <div id="settings-panel-security" class="settings-grid hidden">
+            <div class="card">
+              <h3 class="card-title mb-12">Two-Factor Authentication (2FA)</h3>
+              <p class="card-sub mb-12">Protect your analyst account with an authenticator app</p>
+              <div class="toggle-row">
+                <div>
+                  <strong>Authenticator App (TOTP)</strong>
+                  <p class="card-sub text-success">Enabled & Verified</p>
+                </div>
+                <label class="switch"><input type="checkbox" checked id="toggle-2fa-switch" /><span class="slider"></span></label>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title mb-12">Active Analyst Sessions</h3>
+              <div class="info-kv-list">
+                <div class="info-kv"><span>Windows 11 • Chrome 131 (Current)</span><span class="badge badge-low">Active Now</span></div>
+                <div class="info-kv"><span>Cairo, Egypt • IP 197.54.18.90</span><span class="card-sub">Verified Session</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+
+  <!-- =========================================================
+       3. INTERACTIVE MODALS (Confirm Fraud / False Positive / Escalate / Logout)
+       ========================================================= -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+
+    <!-- Modal 1: Confirm as Fraud -->
+    <div id="modal-confirm-fraud" class="modal-box hidden">
+      <h3>Confirm as fraud?</h3>
+      <p class="card-sub">This will mark <strong class="mono" id="m-cf-case">FG-CASE-204</strong> as confirmed fraud and permanently block the associated suspicious activity.</p>
+      <div class="form-group mt-12">
+        <label for="m-cf-reason">Resolution notes</label>
+        <textarea id="m-cf-reason" class="form-input" rows="3" placeholder="Provide confirmation details..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary modal-close-btn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="submit-confirm-fraud">Confirm fraud</button>
+      </div>
+    </div>
+
+    <!-- Modal 2: Mark as False Positive -->
+    <div id="modal-false-positive" class="modal-box hidden">
+      <h3>Mark as false positive?</h3>
+      <p class="card-sub">Confirm that <strong class="mono" id="m-fp-case">FG-CASE-204</strong> is legitimate customer behavior and clear the alert.</p>
+      <div class="form-group mt-12">
+        <label for="m-fp-reason">Verification summary</label>
+        <textarea id="m-fp-reason" class="form-input" rows="3" placeholder="e.g. Verified via customer callback..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary modal-close-btn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="submit-false-positive">Mark as false positive</button>
+      </div>
+    </div>
+
+    <!-- Modal 3: Escalate Case -->
+    <div id="modal-escalate" class="modal-box hidden">
+      <h3>Escalate case</h3>
+      <p class="card-sub">Forward <strong class="mono" id="m-esc-case">FG-CASE-204</strong> to a specialized compliance or senior investigation unit.</p>
+      <div class="form-group mt-12">
+        <label for="m-esc-team">Escalation Tier</label>
+        <select id="m-esc-team" class="form-input">
+          <option value="Senior Fraud Unit">Senior Fraud Investigation Unit</option>
+          <option value="AML & Compliance">AML & Regulatory Compliance</option>
+          <option value="Law Enforcement Liaison">Law Enforcement Liaison</option>
+        </select>
+      </div>
+      <div class="form-group mt-8">
+        <label for="m-esc-reason">Escalation notes</label>
+        <textarea id="m-esc-reason" class="form-input" rows="3" placeholder="Explain why this case requires escalation..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary modal-close-btn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="submit-escalate">Escalate</button>
+      </div>
+    </div>
+
+    <!-- Modal 4: Log Out Confirmation -->
+    <div id="modal-logout" class="modal-box hidden">
+      <h3>Log out of FraudGuard?</h3>
+      <p class="card-sub">You will need to sign in again to access the fraud monitoring dashboard.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary modal-close-btn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-logout-btn">Log out</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Load scripts in this exact order: shared data/state/helpers first, then features. -->
+  <script src="js/data/mockData.js"></script>
+  <script src="js/core/state.js"></script>
+  <script src="js/utils/helpers.js"></script>
+  <script src="js/core/theme.js"></script>
+  <script src="js/core/auth.js"></script>
+  <script src="js/core/navigation.js"></script>
+  <script src="js/components/search-notifications.js"></script>
+  <script src="js/pages/overview.js"></script>
+  <script src="js/pages/transactions.js"></script>
+  <script src="js/pages/cases.js"></script>
+  <script src="js/pages/users.js"></script>
+  <script src="js/pages/reports-settings.js"></script>
+</body>
+</html>
